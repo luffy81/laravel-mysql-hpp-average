@@ -1,0 +1,575 @@
+{
+	"info": {
+		"_postman_id": "65c51e40-1f75-414a-b7ab-db104ed7c27a",
+		"name": "Test Tahap 2",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "2141438"
+	},
+	"item": [
+		{
+			"name": "List Data",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/inventory",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"inventory"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "List Data",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/inventory",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Mon, 29 Sep 2025 09:29:12 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "Apache/2.4.61 (Debian)"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.1.29"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "X-RateLimit-Limit",
+							"value": "60"
+						},
+						{
+							"key": "X-RateLimit-Remaining",
+							"value": "59"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5, max=100"
+						},
+						{
+							"key": "Connection",
+							"value": "Keep-Alive"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": 1,\n        \"description\": \"Pembelian\",\n        \"transaction_date\": \"01/01/2021\",\n        \"qty\": 40,\n        \"price\": \"100.0000\",\n        \"cost\": \"100.0000\",\n        \"total_cost\": \"4000.0000\",\n        \"qty_balance\": 40,\n        \"value_balance\": \"4000.0000\",\n        \"hpp\": \"100.0000\",\n        \"created_at\": \"29/09/2025\",\n        \"updated_at\": \"29/09/2025\"\n    },\n    {\n        \"id\": 2,\n        \"description\": \"Penjualan\",\n        \"transaction_date\": \"01/01/2021\",\n        \"qty\": -20,\n        \"price\": null,\n        \"cost\": \"100.0000\",\n        \"total_cost\": \"-2000.0000\",\n        \"qty_balance\": 20,\n        \"value_balance\": \"2000.0000\",\n        \"hpp\": \"100.0000\",\n        \"created_at\": \"29/09/2025\",\n        \"updated_at\": \"29/09/2025\"\n    },\n    {\n        \"id\": 3,\n        \"description\": \"Pembelian\",\n        \"transaction_date\": \"03/01/2021\",\n        \"qty\": 20,\n        \"price\": \"120.0000\",\n        \"cost\": \"120.0000\",\n        \"total_cost\": \"2400.0000\",\n        \"qty_balance\": 40,\n        \"value_balance\": \"4400.0000\",\n        \"hpp\": \"110.0000\",\n        \"created_at\": \"29/09/2025\",\n        \"updated_at\": \"29/09/2025\"\n    },\n    {\n        \"id\": 4,\n        \"description\": \"Penjualan\",\n        \"transaction_date\": \"04/01/2021\",\n        \"qty\": -10,\n        \"price\": null,\n        \"cost\": \"110.0000\",\n        \"total_cost\": \"-1100.0000\",\n        \"qty_balance\": 30,\n        \"value_balance\": \"3300.0000\",\n        \"hpp\": \"110.0000\",\n        \"created_at\": \"29/09/2025\",\n        \"updated_at\": \"29/09/2025\"\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "Add Data",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"type\": \"Pembelian\",\n    \"date\": \"2021-01-06\",\n    \"qty\": 20,\n    \"price\": 110\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/inventory",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"inventory"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Add Data Penjualan",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"Penjualan\",\n    \"date\": \"2021-01-05\",\n    \"qty\": 10,\n    \"price\": 110\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Mon, 29 Sep 2025 09:30:02 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "Apache/2.4.61 (Debian)"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.1.29"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "X-RateLimit-Limit",
+							"value": "60"
+						},
+						{
+							"key": "X-RateLimit-Remaining",
+							"value": "58"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5, max=100"
+						},
+						{
+							"key": "Connection",
+							"value": "Keep-Alive"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"description\": \"Penjualan\",\n    \"transaction_date\": \"05/01/2021\",\n    \"qty\": -10,\n    \"price\": 110,\n    \"cost\": \"110.0000\",\n    \"total_cost\": -1100,\n    \"qty_balance\": 20,\n    \"value_balance\": 2200,\n    \"hpp\": 110,\n    \"updated_at\": \"29/09/2025\",\n    \"created_at\": \"29/09/2025\",\n    \"id\": 5\n}"
+				},
+				{
+					"name": "Add Data Pembelian",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"Pembelian\",\n    \"date\": \"2021-01-06\",\n    \"qty\": 20,\n    \"price\": 110\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Mon, 29 Sep 2025 09:33:48 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "Apache/2.4.61 (Debian)"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.1.29"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "X-RateLimit-Limit",
+							"value": "60"
+						},
+						{
+							"key": "X-RateLimit-Remaining",
+							"value": "59"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5, max=100"
+						},
+						{
+							"key": "Connection",
+							"value": "Keep-Alive"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"description\": \"Pembelian\",\n    \"transaction_date\": \"06/01/2021\",\n    \"qty\": 20,\n    \"price\": 110,\n    \"cost\": 110,\n    \"total_cost\": 2200,\n    \"qty_balance\": 40,\n    \"value_balance\": 4400,\n    \"hpp\": 110,\n    \"updated_at\": \"29/09/2025\",\n    \"created_at\": \"29/09/2025\",\n    \"id\": 6\n}"
+				}
+			]
+		},
+		{
+			"name": "Update Data",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"type\": \"Pembelian\",\n    \"date\": \"2021-01-06\",\n    \"qty\": 25,\n    \"price\": 125\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/inventory/:id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"inventory",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "6"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Update Data",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"Pembelian\",\n    \"date\": \"2021-01-06\",\n    \"qty\": 25,\n    \"price\": 125\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "6"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Mon, 29 Sep 2025 09:35:16 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "Apache/2.4.61 (Debian)"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.1.29"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "X-RateLimit-Limit",
+							"value": "60"
+						},
+						{
+							"key": "X-RateLimit-Remaining",
+							"value": "59"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5, max=100"
+						},
+						{
+							"key": "Connection",
+							"value": "Keep-Alive"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 6,\n    \"description\": \"Pembelian\",\n    \"transaction_date\": \"06/01/2021\",\n    \"qty\": 25,\n    \"price\": \"125.0000\",\n    \"cost\": \"125.0000\",\n    \"total_cost\": \"3125.0000\",\n    \"qty_balance\": 45,\n    \"value_balance\": \"5325.0000\",\n    \"hpp\": \"118.3333\",\n    \"created_at\": \"29/09/2025\",\n    \"updated_at\": \"29/09/2025\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Delete Data",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"type\": \"Pembelian\",\n    \"date\": \"2021-01-03\",\n    \"qty\": 25,\n    \"price\": 125\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/inventory/:id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"inventory",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "5"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Delete Data",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"Pembelian\",\n    \"date\": \"2021-01-03\",\n    \"qty\": 25,\n    \"price\": 125\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "5"
+								}
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": "plain",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Mon, 29 Sep 2025 09:36:35 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "Apache/2.4.61 (Debian)"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.1.29"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "X-RateLimit-Limit",
+							"value": "60"
+						},
+						{
+							"key": "X-RateLimit-Remaining",
+							"value": "59"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5, max=100"
+						},
+						{
+							"key": "Connection",
+							"value": "Keep-Alive"
+						}
+					],
+					"cookie": [],
+					"body": null
+				}
+			]
+		}
+	]
+}
